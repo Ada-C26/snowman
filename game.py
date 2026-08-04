@@ -11,7 +11,8 @@ SNOWMAN_GRAPHIC = [
     '* (_ : _)  ',
     '-----------'
 ]
-
+import random
+from wonderwords import RandomWords
 
 def snowman(snowman_word):
     """Complete the snowman function
@@ -20,7 +21,27 @@ def snowman(snowman_word):
     If the player wins and, 
     'Sorry, you lose! The word was {snowman_word}' if the player loses
     """
-    pass
+    wrong_guesses_list = []
+    correct_letter_guess_statuses = build_letter_status_dict(snowman_word)
+
+    while len(wrong_guesses_list) < SNOWMAN_MAX_WRONG_GUESSES and not is_word_guessed(snowman_word, correct_letter_guess_statuses):
+
+        print_word_progress_string(snowman_word, correct_letter_guess_statuses)  # Show word progress
+        user_input = get_letter_from_user(correct_letter_guess_statuses,wrong_guesses_list)
+
+        if user_input in snowman_word:
+            correct_letter_guess_statuses[user_input] = True
+        else:
+            wrong_guesses_list.append(user_input)
+
+            print_snowman_graphic(len(wrong_guesses_list))  # Show Snowman progress
+
+        if is_word_guessed(snowman_word, correct_letter_guess_statuses):
+            print("\nyou win")
+            return
+
+    print(f"\nsorry, you lose!\nthe word was {snowman_word}")
+    return
 
 
 def print_snowman_graphic(wrong_guesses_count):
