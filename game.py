@@ -20,7 +20,32 @@ def snowman(snowman_word):
     If the player wins and, 
     'Sorry, you lose! The word was {snowman_word}' if the player loses
     """
-    pass
+    if len(snowman_word) < SNOWMAN_MIN_WORD_LENGTH or len(snowman_word) > SNOWMAN_MAX_WORD_LENGTH:
+        raise ValueError(f"Word must be between {SNOWMAN_MIN_WORD_LENGTH} and {SNOWMAN_MAX_WORD_LENGTH} characters long.")
+    elif not snowman_word.isalpha():
+        raise ValueError("Word must only contain letters.")
+    else:
+        correct_letter_guess_statuses = build_letter_status_dict(snowman_word)
+        wrong_guesses_list = []
+        wrong_guesses_count = 0
+
+        while (wrong_guesses_count < SNOWMAN_MAX_WRONG_GUESSES and 
+                not is_word_guessed(snowman_word, correct_letter_guess_statuses)):
+            print_snowman_graphic(wrong_guesses_count)
+            print_word_progress_string(snowman_word, correct_letter_guess_statuses)
+            user_input_string = get_letter_from_user(correct_letter_guess_statuses, wrong_guesses_list)
+
+            if user_input_string in correct_letter_guess_statuses:
+                correct_letter_guess_statuses[user_input_string] = True
+            else:
+                wrong_guesses_list.append(user_input_string)
+                wrong_guesses_count += 1
+
+        if is_word_guessed(snowman_word, correct_letter_guess_statuses):
+            print("Congratulations, you win!")
+        else:
+            print("Sorry, you lose! The word was", snowman_word)
+        print("Thanks for playing!")
 
 
 def print_snowman_graphic(wrong_guesses_count):
