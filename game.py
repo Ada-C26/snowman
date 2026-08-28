@@ -36,7 +36,7 @@ def snowman(snowman_word):
             wrong_guesses_count += 1
             print(f"The letter {user_input} is not in the word")
             wrong_guesses_list.append(user_input)
-            print_snowman(wrong_guesses_count)
+            print_snowman_graphic(wrong_guesses_count)
         
         if all(correct_letter_guess_statuses.values()):
             print("Congratulations, you win!")
