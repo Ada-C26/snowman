@@ -22,7 +22,6 @@ def snowman(snowman_word):
     """
 
     
-    print(f"Entrei no jogo e a palavra reservada é:{snowman_word}")
 
     correct_guesses_list = []
     wrong_guesses_list = []
