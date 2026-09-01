@@ -60,13 +60,13 @@ $ pip install -r requirements.txt
 ```
 
 Summary of one-time project setup:
-- [ ] Fork the project respository
-- [ ] `cd` into your `projects` folder
-- [ ] Clone the project onto your machine
-- [ ] `cd` into the `snowman` folder
-- [ ] Create the virtual environment `venv`
-- [ ] Activate the virtual environment `venv`
-- [ ] Install the dependencies with `pip`
+- [X] Fork the project respository
+- [X] `cd` into your `projects` folder
+- [X] Clone the project onto your machine
+- [X] `cd` into the `snowman` folder
+- [X] Create the virtual environment `venv`
+- [X] Activate the virtual environment `venv`
+- [X] Install the dependencies with `pip`
 
 # Running the Project
 
