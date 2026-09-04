@@ -20,7 +20,45 @@ def snowman(snowman_word):
     If the player wins and, 
     'Sorry, you lose! The word was {snowman_word}' if the player loses
     """
-    pass
+    
+    correct_letter_guess_statuses = build_letter_status_dict(snowman_word)
+    wrong_guesses_list = []
+    wrong_guesses_count = 0
+
+    print_word_progress_string(
+        snowman_word,
+        correct_letter_guess_statuses
+    )
+
+    while (
+        not is_word_guessed(
+            snowman_word,
+            correct_letter_guess_statuses
+        )
+        and wrong_guesses_count < SNOWMAN_MAX_WRONG_GUESSES
+    ):
+        letter_guess = get_letter_from_user(
+            correct_letter_guess_statuses,
+            wrong_guesses_list
+        )
+
+        if letter_guess in snowman_word:
+            correct_letter_guess_statuses[letter_guess] = True
+        else:
+            wrong_guesses_list.append(letter_guess)
+            wrong_guesses_count += 1
+            print_snowman_graphic(wrong_guesses_count)
+
+        print_word_progress_string(
+            snowman_word,
+            correct_letter_guess_statuses
+        )
+
+    if is_word_guessed(snowman_word, correct_letter_guess_statuses):
+        print("Congratulations, you win!")
+    else:
+        print(f"Sorry, you lose! The word was {snowman_word}")
+
 
 
 def print_snowman_graphic(wrong_guesses_count):
