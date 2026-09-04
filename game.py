@@ -17,25 +17,67 @@ def snowman(snowman_word):
     """Complete the snowman function
     replace "pass" below with your own code
     It should print 'Congratulations, you win!'
-    If the player wins and, 
+    If the player wins and,
     'Sorry, you lose! The word was {snowman_word}' if the player loses
     """
-    pass
+    # pre-built build_letter_status_dict builds a dictionary of char's from the snowman_word
+    # correct_letter_guess_statuses dictionary will keep track of player progress
+    # when all key-value pairs are true, default is false
+    correct_letter_guess_statuses = build_letter_status_dict(snowman_word)
+    # Keep track of each wrong guess char list and the count
+    wrong_guesses_list = []
+    wrong_guesses_count = 0
 
+    # call function that shows word progress
+    print_word_progress_string(snowman_word, correct_letter_guess_statuses)
+
+    # keep playing while
+    # the word is not guessed and it hasn't reached it's max wrong guesses
+    while (not is_word_guessed(snowman_word, correct_letter_guess_statuses
+        ) and wrong_guesses_count < SNOWMAN_MAX_WRONG_GUESSES):
+
+        # pre-built function get_letter_from_user handles validation
+        # assign to letter_guess for validated char
+        letter_guess = get_letter_from_user(
+            correct_letter_guess_statuses,
+            wrong_guesses_list
+        )
+
+        # check letter and update value to True
+        # or add to wrong_guesses_list
+        if letter_guess in snowman_word:
+            correct_letter_guess_statuses[letter_guess] = True
+        else:
+            wrong_guesses_list.append(letter_guess)
+            # increment wrong guesses
+            wrong_guesses_count += 1
+            # use print snowman function
+            print_snowman_graphic(wrong_guesses_count)
+
+         # call function that shows word progress
+        print_word_progress_string(
+            snowman_word,
+            correct_letter_guess_statuses
+        )
+
+    if is_word_guessed(snowman_word, correct_letter_guess_statuses):
+        print("Congratulations, you win!")
+    else:
+        print(f"Sorry, you lose! The word was {snowman_word}")
 
 def print_snowman_graphic(wrong_guesses_count):
-    """This function prints out the appropriate snowman image 
+    """This function prints out the appropriate snowman image
     depending on the number of wrong guesses the player has made.
     """
-    
+
     for i in range(SNOWMAN_MAX_WRONG_GUESSES - wrong_guesses_count, SNOWMAN_MAX_WRONG_GUESSES):
         print(SNOWMAN_GRAPHIC[i])
 
 
 def get_letter_from_user(correct_letter_guess_statuses, wrong_guesses_list):
-    """This function takes the snowman_word_dict and the list of characters 
+    """This function takes the snowman_word_dict and the list of characters
     that have been guessed incorrectly (wrong_guesses_list) as input.
-    It asks for input from the user of a single character until 
+    It asks for input from the user of a single character until
     a valid character is provided and then returns this character.
     """
 
@@ -48,8 +90,8 @@ def get_letter_from_user(correct_letter_guess_statuses, wrong_guesses_list):
             print("You must input a letter!")
         elif len(user_input_string) > 1:
             print("You can only input one letter at a time!")
-        elif (user_input_string in correct_letter_guess_statuses       
-                and correct_letter_guess_statuses[user_input_string]): 
+        elif (user_input_string in correct_letter_guess_statuses
+                and correct_letter_guess_statuses[user_input_string]):
             print("You already guessed that letter and it's in the word!")
         elif user_input_string in wrong_guesses_list:
             print("You already guessed that letter and it's not in the word!")
@@ -57,11 +99,11 @@ def get_letter_from_user(correct_letter_guess_statuses, wrong_guesses_list):
             valid_input = True
 
     return user_input_string
-    
+
 
 def build_letter_status_dict(snowman_word):
-    """This function takes snowman_word as input and returns 
-    a dictionary with a key-value pair for each letter in 
+    """This function takes snowman_word as input and returns
+    a dictionary with a key-value pair for each letter in
     snowman_word where the key is the letter and the value is `False`.
     """
 
@@ -69,12 +111,12 @@ def build_letter_status_dict(snowman_word):
     for letter in snowman_word:
         letter_status_dict[letter] = False
     return  letter_status_dict
-    
+
 
 def print_word_progress_string(snowman_word, correct_letter_guess_statuses):
     """
     This function takes the snowman_word and snowman_word_dict as input.
-    It calls another function to generate a string representation of the  
+    It calls another function to generate a string representation of the
     user's progress towards guessing snowman_word and prints this string.
     """
 
@@ -85,8 +127,8 @@ def print_word_progress_string(snowman_word, correct_letter_guess_statuses):
 def generate_word_progress_string(snowman_word, correct_letter_guess_statuses):
     """
     This function takes the snowman_word and snowman_word_dict as input.
-    It creates and returns an output string that shows the correct letter 
-    guess placements as well as the placements for the letters yet to be 
+    It creates and returns an output string that shows the correct letter
+    guess placements as well as the placements for the letters yet to be
     guessed.
     """
 
