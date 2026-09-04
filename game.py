@@ -11,8 +11,7 @@ SNOWMAN_GRAPHIC = [
     '* (_ : _)  ',
     '-----------'
 ]
-import random
-from wonderwords import RandomWords
+import unittest
 
 def snowman(snowman_word):
     """Complete the snowman function
@@ -41,7 +40,7 @@ def snowman(snowman_word):
             return
 
     print(f"\nsorry, you lose!\nthe word was {snowman_word}")
-    return
+    
 
 
 def print_snowman_graphic(wrong_guesses_count):
