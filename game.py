@@ -37,7 +37,6 @@ def snowman(snowman_word):
         print_word_progress_string(snowman_word,correct_letter_guess_statuses)
 
         if is_word_guessed(snowman_word, correct_letter_guess_statuses) :
-            print("\n")
             print (f"Congratulations, you win!")
         else:
             print(f"You made {len(wrong_guesses)} wrong guess and the wrong guesses are {wrong_guesses}")
