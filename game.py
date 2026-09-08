@@ -24,20 +24,16 @@ def snowman(snowman_word):
     wrong_guesses = []
     while len(wrong_guesses) < SNOWMAN_MAX_WRONG_GUESSES:
         
-        user_input = get_letter_from_user(
-                          correct_letter_guess_statuses, 
-                          wrong_guesses
-                     )
+        user_input = get_letter_from_user(correct_letter_guess_statuses, wrong_guesses)
         if user_input in snowman_word:                        
             print("You guessed a letter that's in the word!")
-            # correct_guesses_list.append(user_input)
             correct_letter_guess_statuses[user_input] = True
         else:
             print(f"The letter {user_input} is not in the word")
             wrong_guesses.append(user_input)
         
         print_snowman_graphic(len(wrong_guesses))
-        #print(f"Wrong guesses: {wrong_guesses}")
+       
         print_word_progress_string(snowman_word,correct_letter_guess_statuses)
 
         if is_word_guessed(snowman_word, correct_letter_guess_statuses) :
