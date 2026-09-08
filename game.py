@@ -35,6 +35,7 @@ def snowman(snowman_word):
         else:
             print(f"The letter {user_input} is not in the word")
             wrong_guesses.append(user_input)
+        
         print_snowman_graphic(len(wrong_guesses))
         #print(f"Wrong guesses: {wrong_guesses}")
         print_word_progress_string(snowman_word,correct_letter_guess_statuses)
