@@ -24,8 +24,8 @@ def snowman(snowman_word):
     wrong_guesses_list = []
     word_dict = build_letter_status_dict(snowman_word)
 
-    for letter in snowman_word:
-        if all(word_dict.values()):
+    for i in range(7):
+        if is_word_guessed(snowman_word, word_dict):
             print("Congratulations, you win!")
             return
         letter = get_letter_from_user(word_dict, wrong_guesses_list)
